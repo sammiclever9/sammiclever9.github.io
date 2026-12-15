@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <script src="assets/appearance.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/editor.js"></script>
+  <title>Portfolio Editor | Samuel Bediako</title>
+</head>
+<body>
+  <a class="skip-link" href="#editor-main">Skip to editor</a>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">SB</span><span>Samuel Bediako</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a href="./">View portfolio</a></nav>
+    <button class="theme-toggle" type="button" data-theme-toggle hidden><span class="theme-icon" aria-hidden="true"></span><span data-theme-label>Light mode</span></button>
+  </div></header>
+  <main id="editor-main" class="wrap section editor-main" tabindex="-1">
+    <h1>Portfolio editor</h1>
+    <p class="editor-intro">Edit your profile and projects here. Your draft stays in this browser. To publish, copy the content and commit it to <code>portfolio.json</code> on GitHub.</p>
+    <p class="editor-error" id="editor-error" role="status" hidden></p>
+    <form id="editor-form" novalidate hidden>
+      <section class="editor-panel" aria-labelledby="profile-settings-title">
+        <h2 id="profile-settings-title">Profile and contact</h2>
+        <div class="field-grid">
+          <label>Name<input name="name" required maxlength="80"></label>
+          <label>Areas of work<input name="roles" maxlength="120"></label>
+          <label>Headline<input name="headline" maxlength="75"></label>
+          <label>Headline accent<input name="highlight" maxlength="75"></label>
+        </div>
+        <label>Short introduction<textarea name="intro" rows="2" maxlength="360"></textarea></label>
+        <label>About me<textarea name="about" rows="5" maxlength="2200"></textarea></label>
+        <div class="editor-photo">
+          <img id="photo-preview" src="assets/favicon.png" alt="Profile photo preview" width="112" height="112">
+          <div class="editor-photo-controls">
+            <label>Upload profile photo<input id="photo-upload" type="file" accept="image/jpeg,image/png,image/webp"></label>
+            <p class="help-text">Choose a JPG, PNG, or WebP up to 10 MB. A resized copy is included in the published content.</p>
+            <button class="button secondary" id="remove-photo" type="button">Remove photo</button>
+          </div>
+        </div>
+        <div class="field-grid">
+          <label>Public email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+          <label>Public phone<input name="phone" type="tel" autocomplete="tel" placeholder="+1 555 010 0200"></label>
+          <label>LinkedIn URL<input name="linkedIn" type="url" autocomplete="url"></label>
+          <label>GitHub profile URL<input name="github" type="url" autocomplete="url"></label>
+        </div>
+      </section>
+      <section class="editor-panel" aria-labelledby="projects-settings-title">
+        <div class="editor-heading-row"><h2 id="projects-settings-title">Projects</h2><button class="button primary" id="add-project" type="button">Add project</button></div>
+        <div class="editor-projects" id="editor-projects"></div>
+      </section>
+      <section class="editor-panel" aria-labelledby="skills-settings-title">
+        <h2 id="skills-settings-title">Skills</h2>
+        <label>Skill groups<textarea id="skills-data" rows="4" aria-describedby="skills-hint"></textarea></label>
+        <p class="help-text" id="skills-hint">Use one group per line. Format each line as Group name | Skill, Skill.</p>
+      </section>
+      <section class="editor-panel" aria-labelledby="publish-title">
+        <h2 id="publish-title">Publish changes</h2>
+        <p class="help-text">Preview your draft, then copy the JSON and replace the contents of <code>portfolio.json</code> in GitHub. Commit the change to publish the updated site.</p>
+        <div class="form-actions">
+          <a class="button secondary" href="./?preview=1" target="_blank" rel="noopener" id="preview-draft">Preview draft ↗</a>
+          <button class="button primary" id="copy-content" type="submit">Copy JSON</button>
+          <a class="button secondary" id="open-github" target="_blank" rel="noopener">Open GitHub editor ↗</a>
+          <button class="button secondary" id="download-content" type="button">Download JSON</button>
+          <button class="button secondary" id="restore-content" type="button">Discard draft</button>
+        </div>
+        <p id="editor-status" class="form-status" role="status" hidden></p>
+        <textarea id="copy-fallback" class="manual-copy" rows="8" aria-label="Portfolio JSON to copy" readonly hidden></textarea>
+      </section>
+    </form>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>Samuel Bediako</span><a href="./">Back to portfolio</a></div></footer>
+</body>
+</html>

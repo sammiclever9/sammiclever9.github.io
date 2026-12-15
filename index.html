@@ -1,278 +1,135 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-        content="Samuel Bediako's portfolio in applied statistics, data science, data engineering, and business intelligence.">
+  <meta name="description" content="Samuel Bediako’s portfolio in applied statistics, forecasting, data engineering, and business intelligence. Explore reproducible projects and their results.">
+  <meta name="theme-color" content="#0b1220">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Samuel Bediako | Data Portfolio">
+  <meta property="og:description" content="Reproducible analysis, verified data pipelines, and dashboards that explain the findings.">
+  <meta property="og:url" content="https://sammiclever9.github.io/">
+  <link rel="canonical" href="https://sammiclever9.github.io/">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <script src="assets/appearance.js"></script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/portfolio.js"></script>
   <title>Samuel Bediako | Data Portfolio</title>
-
-  <style>
-    /* Use a consistent palette and readable typography. */
-    :root {
-      --navy: #10243a;
-      --blue: #175cd3;
-      --text: #24364b;
-      --muted: #526277;
-      --background: #f4f7fb;
-      --border: #d9e2ee;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 1rem;
-      line-height: 1.65;
-      color: var(--text);
-      background: var(--background);
-    }
-
-    a { color: var(--blue); text-underline-offset: 4px; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 3px solid #b45309; outline-offset: 4px; }
-
-    .container { width: min(1100px, 90%); margin: auto; }
-
-    .skip-link {
-      position: absolute;
-      top: -100px;
-      padding: 12px;
-      background: white;
-      z-index: 10;
-    }
-    .skip-link:focus { top: 10px; }
-
-    header { background: white; border-bottom: 1px solid var(--border); }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 20px 0;
-    }
-
-    .brand { font-weight: 750; color: var(--navy); text-decoration: none; }
-    .nav-links { display: flex; gap: 24px; flex-wrap: wrap; }
-
-    .hero { background: var(--navy); color: white; padding: 80px 0; }
-    .eyebrow { color: #b9d6ff; font-weight: 650; }
-    h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; margin: 16px 0; }
-    h2 { font-size: 2rem; line-height: 1.25; color: var(--navy); }
-    h3 { font-size: 1.35rem; line-height: 1.3; color: var(--navy); }
-    .hero p { max-width: 720px; font-size: 1.15rem; }
-    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
-
-    .button {
-      display: inline-block;
-      padding: 11px 20px;
-      border-radius: 6px;
-      font-weight: 650;
-      text-decoration: none;
-      background: white;
-      color: var(--navy);
-    }
-    .button.secondary { background: transparent; color: white; border: 1px solid #b9d6ff; }
-
-    section { padding: 56px 0; }
-    .intro { max-width: 760px; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-
-    .project {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .project h3 { margin-top: 8px; }
-    .tools { font-size: 0.9rem; font-weight: 650; color: var(--blue); }
-    .result { border-left: 3px solid var(--blue); padding-left: 14px; }
-    .scope { font-size: 0.95rem; color: var(--muted); }
-    .project-links { display: flex; gap: 20px; flex-wrap: wrap; margin-top: auto; padding-top: 16px; }
-    .skills { display: flex; flex-wrap: wrap; gap: 12px; padding: 0; list-style: none; }
-    .skills li { background: white; border: 1px solid var(--border); border-radius: 6px; padding: 10px 16px; }
-    footer { border-top: 1px solid var(--border); padding: 24px 0; color: var(--muted); }
-
-    /* Stack project cards on smaller screens. */
-    @media (max-width: 720px) {
-      .grid { grid-template-columns: 1fr; }
-      .hero { padding: 50px 0; }
-      section { padding: 36px 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
-  </style>
 </head>
-
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header>
-    <nav class="container" aria-label="Main navigation">
-      <a class="brand" href="#">Samuel Bediako</a>
-      <div class="nav-links">
+<body id="top">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Portfolio home"><span class="brand-mark" data-initials aria-hidden="true">SB</span><span data-name>Samuel Bediako</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
         <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
         <a href="#about">About</a>
-        <a href="https://github.com/sammiclever9">GitHub</a>
-      </div>
-    </nav>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden><span class="theme-icon" aria-hidden="true"></span><span data-theme-label>Light mode</span></button>
+    </div>
   </header>
+  <div class="preview-notice" id="preview-notice" hidden>You’re viewing your local draft. <a href="edit.html">Return to the portfolio editor</a></div>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <canvas class="hero-motion" id="hero-motion" aria-hidden="true"></canvas>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" id="profile-roles">Statistics · Data Engineering · Business Intelligence</p>
+          <h1 id="hero-title"><span id="profile-headline">The story behind</span><span class="hero-accent" id="profile-highlight">the numbers.</span></h1>
+          <p class="hero-text" id="profile-intro">I build reproducible analyses, reliable data pipelines, and dashboards that make the findings easy to use.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+            <a class="button secondary" href="https://github.com/sammiclever9" data-social="github">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="evidence-panel" aria-labelledby="evidence-heading" id="evidence-panel" hidden>
+          <div class="evidence-top"><h2 id="evidence-heading">Explore a result</h2><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <div class="evidence-options" id="evidence-options" role="group" aria-label="Select a project result"></div>
+          <div class="evidence-body" id="evidence-body" aria-live="polite"></div>
+        </aside>
+        <button class="motion-toggle" id="motion-toggle" type="button" hidden><span aria-hidden="true" class="motion-symbol"></span><span id="motion-label">Pause background</span></button>
+      </div>
+    </section>
 
-  <main id="main">
-    <div class="hero">
-      <div class="container">
-        <p class="eyebrow">Statistics · Data Science · Data Engineering</p>
-        <h1>Samuel Bediako</h1>
-        <p>
-          I turn complex data into reproducible analysis, reliable reporting,
-          and findings that people can use to make decisions.
-        </p>
-        <div class="hero-actions">
-          <a class="button" href="#projects">Explore my projects</a>
-          <a class="button secondary"
-             href="https://github.com/sammiclever9">View GitHub profile</a>
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div><h2 id="projects-title">Selected projects</h2><p>Explore the question, the result, and the work behind it.</p></div>
+        <a class="text-link" href="https://github.com/sammiclever9" data-social="github">GitHub profile <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="project-controls" id="project-controls" hidden>
+        <div class="filters" id="filters" role="group" aria-label="Filter by project category"></div>
+        <label class="search-box"><span class="search-icon" aria-hidden="true"></span><span class="sr-only">Search projects</span><input type="search" id="project-search" placeholder="Search projects"></label>
+      </div>
+      <p class="list-status" id="project-status" role="status"></p>
+      <div id="projects-grid" class="project-grid"></div>
+      <p class="data-error" id="projects-error" hidden>Couldn’t load the project list. <a href="https://github.com/sammiclever9">Browse projects on GitHub.</a></p>
+      <noscript>
+        <ul class="no-script-projects">
+          <li><a href="https://github.com/sammiclever9/retail-sales-data-pipeline">Retail Sales Data Pipeline</a></li>
+          <li><a href="https://github.com/sammiclever9/bike-rental-demand-forecasting">Bike-Rental Demand Forecasting</a></li>
+          <li><a href="https://github.com/sammiclever9/email-campaign-incrementality">Email Campaign Incrementality</a></li>
+          <li><a href="https://github.com/sammiclever9/drinking-water-compliance">Drinking Water Compliance</a></li>
+        </ul>
+      </noscript>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-layout">
+        <div class="profile-card">
+          <div class="profile-portrait"><span data-initials aria-hidden="true">SB</span><img id="profile-photo" src="assets/favicon.png" alt="" width="260" height="260" hidden></div>
+          <h3 data-name>Samuel Bediako</h3>
+          <div class="profile-links">
+            <a class="text-link" href="https://www.linkedin.com/in/samuel-bediako-96a801105" data-social="linkedIn">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://github.com/sammiclever9" data-social="github">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="about-copy">
+          <h2 id="about-title">About me</h2>
+          <div id="profile-about"><p>My work brings together applied statistics, data engineering, and business intelligence. I document assumptions, validate results, and explain what the evidence supports.</p></div>
+          <div class="skills-grid" id="skills" aria-label="Skills"></div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <section id="projects" class="container">
-      <h2>Selected projects</h2>
-      <p class="intro">
-        Four projects combining statistical reasoning, data validation,
-        reproducible workflows, and Power BI storytelling.
-      </p>
-
-      <div class="grid">
-        <article class="project">
-          <p class="tools">Python · DuckDB SQL · Parquet · Power BI</p>
-          <h3>Retail Sales Data Pipeline</h3>
-          <p>
-            Built a retail reporting pipeline with documented transaction
-            rules and exact monetary reconciliation.
-          </p>
-          <p class="result">
-            Reconciled 23,195 merchandise documents and 4,362 identified
-            customers. A fresh-download test reproduced all eleven CSVs.
-          </p>
-          <p class="scope">
-            Missing customer IDs remain in merchandise totals with separate
-            coverage reporting. Cancellation documents remain separate
-            from positive purchase orders.
-          </p>
-          <div class="project-links">
-            <a href="https://github.com/sammiclever9/retail-sales-data-pipeline">View retail project</a>
-            <a href="https://github.com/sammiclever9/retail-sales-data-pipeline/releases/tag/v1.0.0">Release v1.0.0</a>
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <h2 id="contact-title">Let’s talk data.</h2>
+          <p>Ask a question, comment on a project, or get in touch about working together.</p>
+          <div class="contact-links">
+            <a id="email-link" class="contact-link" hidden><span>Email</span><span aria-hidden="true">↗</span></a>
+            <a id="phone-link" class="contact-link" hidden><span>Call</span><span aria-hidden="true">↗</span></a>
+            <a class="contact-link" href="https://www.linkedin.com/in/samuel-bediako-96a801105" data-social="linkedIn"><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
+            <a class="contact-link" href="https://github.com/sammiclever9" data-social="github"><span>GitHub</span><span aria-hidden="true">↗</span></a>
           </div>
-        </article>
-
-        <article class="project">
-          <p class="tools">Python · Regression · Forecasting · Power BI</p>
-          <h3>Bike-Rental Demand Forecasting</h3>
-          <p>
-            Built rolling one-hour rental forecasts using historical demand
-            and calendar features, with chronological evaluation.
-          </p>
-          <p class="result">
-            Reduced held-out test MAE by 35.4% versus a previous-week
-            baseline across 4,306 evaluated hours.
-          </p>
-          <p class="scope">
-            Validation guided model selection. Later held-out test data
-            assessed the frozen model choice. Unrecorded hours remained unknown.
-          </p>
-          <div class="project-links">
-            <a href="https://github.com/sammiclever9/bike-rental-demand-forecasting">View forecasting project</a>
-            <a href="https://github.com/sammiclever9/bike-rental-demand-forecasting/releases/tag/v1.0.0">Release v1.0.0</a>
+        </div>
+        <form class="message-form" id="message-form" hidden>
+          <div class="field-pair">
+            <label for="message-name">Your name <input id="message-name" name="name" autocomplete="name" maxlength="80"></label>
+            <label for="message-project">Project <select id="message-project" name="project"><option value="">General inquiry</option></select></label>
           </div>
-        </article>
-
-        <article class="project">
-          <p class="tools">R · Randomized Experiment · Bootstrap · Power BI</p>
-          <h3>Email Campaign Incrementality</h3>
-          <p>
-            Analyzed a randomized experiment involving 64,000 customers
-            to estimate campaign effects against a no-email control.
-          </p>
-          <p class="result">
-            Primary conversion increased by 0.681 percentage points for
-            the men's campaign and 0.311 for the women's campaign.
-          </p>
-          <p class="scope">
-            Secondary spending effects were $0.770 and $0.424 per assigned
-            customer. Includes confidence intervals, multiple-testing
-            adjustments, and automated result verification.
-          </p>
-          <div class="project-links">
-            <a href="https://github.com/sammiclever9/email-campaign-incrementality">View email experiment</a>
-            <a href="https://github.com/sammiclever9/email-campaign-incrementality/releases/tag/v1.2.0">Release v1.2.0</a>
+          <label for="message-text">Question or comment <textarea id="message-text" name="message" rows="4" maxlength="1200" required placeholder="What would you like to discuss?"></textarea></label>
+          <div class="form-actions" id="message-actions">
+            <button class="button primary" id="open-draft" type="submit">Open email draft <span aria-hidden="true">↗</span></button>
+            <button class="button secondary" id="copy-message" type="button">Copy message</button>
           </div>
-        </article>
-
-        <article class="project">
-          <p class="tools">R · Logistic Regression · DuckDB SQL · Power BI</p>
-          <h3>Drinking Water Compliance</h3>
-          <p>
-            Examined reported health-based violation flags among active
-            community water systems across eight Great Lakes states.
-          </p>
-          <p class="result">
-            Among 11,202 systems with positive reported populations,
-            342 were flagged (3.05%). Modeled size-group differences
-            after accounting for state.
-          </p>
-          <p class="scope">
-            The 17 systems reporting zero population were analyzed
-            separately; none were flagged. Results describe associations,
-            not causal effects.
-          </p>
-          <div class="project-links">
-            <a href="https://github.com/sammiclever9/drinking-water-compliance">View water project</a>
-            <a href="https://github.com/sammiclever9/drinking-water-compliance/releases/tag/v1.3.0">Release v1.3.0</a>
-          </div>
-        </article>
+          <p class="form-hint" id="message-hint"></p>
+          <p class="form-status" id="message-status" role="status" hidden></p>
+          <textarea class="manual-copy" id="manual-copy" aria-label="Message to copy" readonly hidden></textarea>
+        </form>
       </div>
     </section>
-
-    <section id="skills" class="container">
-      <h2>Skills demonstrated</h2>
-      <ul class="skills">
-        <li>Statistical modeling</li>
-        <li>Experimental analysis</li>
-        <li>Python and R</li>
-        <li>SQL and DuckDB</li>
-        <li>Data quality and reconciliation</li>
-        <li>Power BI</li>
-        <li>GitHub Actions</li>
-        <li>Reproducible workflows</li>
-      </ul>
-    </section>
-
-    <section id="about" class="container">
-      <h2>About my work</h2>
-      <p class="intro">
-        My work brings together applied statistics, data engineering,
-        and business intelligence. I document assumptions, validate results,
-        and explain what the evidence can—and cannot—support.
-      </p>
-      <p>
-        Explore the code, dashboards, and validation records on
-        <a href="https://github.com/sammiclever9">my GitHub profile</a>.
-      </p>
-    </section>
   </main>
-
-  <footer>
-    <div class="container">Samuel Bediako · Data portfolio</div>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><span data-name>Samuel Bediako</span><a href="edit.html">Portfolio editor</a></div>
   </footer>
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <form method="dialog" class="dialog-close"><button class="icon-button" aria-label="Close project details" autofocus>×</button></form>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
 </body>
 </html>
