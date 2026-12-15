@@ -26,13 +26,14 @@ function profile(data) {
   }
   const about = String(person.about || '').split(/\n\s*\n/).filter((paragraph) => paragraph.trim());
   if (about.length) byId('profile-about').replaceChildren(...about.map((paragraph) => element('p', '', paragraph.trim())));
-  const photo = byId('profile-photo');
   const src = imageUrl(person.photo);
   if (src) {
-    photo.alt = `Portrait of ${person.name}`;
-    photo.addEventListener('error', () => { photo.hidden = true; }, { once: true });
-    photo.src = src;
-    photo.hidden = false;
+    byId('profile-photo').alt = `Portrait of ${person.name}`;
+    for (const photo of document.querySelectorAll('[data-profile-photo]')) {
+      photo.addEventListener('error', () => { photo.hidden = true; }, { once: true });
+      photo.src = src;
+      photo.hidden = false;
+    }
   }
   byId('skills').replaceChildren(...skills.map(({ title, items }) => {
     const group = element('div', 'skill-group');

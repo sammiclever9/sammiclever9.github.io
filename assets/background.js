@@ -1,28 +1,46 @@
-const wideFormulas = [
-  ['ŷ = β₀ + β₁x', .08, .09],
-  ['P(A | B)', .32, .12],
-  ['MAE = Σ |eᵢ| / n', .58, .07],
-  ['R² = 1 − SSE/SST', .81, .13],
-  ['σ²', .025, .69],
-  ['0.05', .14, .88],
-  ['z = (x − μ) / σ', .39, .91],
-  ['E[Y | X]', .65, .88],
-  ['√MSE', .87, .84],
+const formulaRows = [
+  ['ŷ = β₀+β₁x', 'P(A | B)', 'MAE = Σ |eᵢ| / n', 'R² = 1 − SSE/SST'],
+  ['E[Y | X]', 'RMSE = √MSE', 'z = (x − μ) / σ', 'y = f(x) + ε'],
+  ['θ ← θ − η∇L', 'σ²', 'F₁ = 2PR / (P + R)'],
+  ['σ / √n', 'x̄ ± 1.96 SE', 'Cov(X,Y)', 'E[X] = Σ x p(x)'],
+  ['0.05', '∇L', '0.95', 'p̂ = k / n'],
 ];
 
-const compactFormulas = [
-  ['ŷ = β₀ + β₁x', .09, .028],
-  ['P(A | B)', .63, .034],
-  ['0.05', .16, .928],
-  ['E[Y | X]', .60, .946],
-  ['MAE = Σ |eᵢ| / n', .12, .971],
-];
+function placeFormulas(context, canvas, content, width, height) {
+  const columns = width <= 600 ? 2 : width <= 860 ? 3 : 4;
+  const inset = Math.min(64, Math.max(15, width * .045));
+  const preferredSize = Math.min(39, Math.max(22, width * .027));
+  const font = (size) => `600 ${size}px "DejaVu Sans Mono", Consolas, ui-monospace, monospace`;
+  const padding = getComputedStyle(content);
+  const top = parseFloat(padding.paddingTop);
+  const bottom = parseFloat(padding.paddingBottom);
+  const canvasBounds = canvas.getBoundingClientRect();
+  const reservedRight = Math.max(inset, canvasBounds.right - content.getBoundingClientRect().right + 148);
+  const copyBottom = content.querySelector('.hero-copy').getBoundingClientRect().bottom;
+  const panelTop = document.getElementById('evidence-panel').getBoundingClientRect().top;
+  const middle = panelTop - copyBottom >= 38 ? (panelTop + copyBottom) / 2 - canvasBounds.top : null;
+  const rows = [top * .27, top * .73, middle, height - bottom * .74, height - bottom * .29];
+
+  return formulaRows.flatMap((labels, row) => {
+    if (rows[row] === null) return [];
+    const rightInset = row === rows.length - 1 ? reservedRight : inset;
+    const cellWidth = (width - inset - rightInset) / columns;
+    const drift = Math.min(26, cellWidth * .07);
+    return labels.slice(0, columns).map((label, column) => {
+      context.font = font(preferredSize);
+      const textWidth = context.measureText(label).width;
+      const size = Math.min(preferredSize, preferredSize * (cellWidth - drift * 2 - 12) / textWidth);
+      return { label, x: inset + (column + .5) * cellWidth, y: rows[row], font: font(size), drift };
+    });
+  });
+}
 
 export function startBackground() {
   const canvas = document.getElementById('hero-motion');
   const context = canvas?.getContext('2d');
   const control = document.getElementById('motion-toggle');
-  if (!context || !control) return;
+  const content = document.querySelector('.hero-inner');
+  if (!context || !control || !content) return;
 
   const key = 'bediako-portfolio-pause-background';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,6 +49,7 @@ export function startBackground() {
   let frame = 0;
   let width = 0;
   let height = 0;
+  let formulas = [];
   try { paused = localStorage.getItem(key) === 'yes'; } catch { /* Apply only to this visit. */ }
 
   const draw = (time) => {
@@ -63,20 +82,15 @@ export function startBackground() {
       context.fill();
     }
 
-    const compact = width <= 860;
-    const formulas = compact ? compactFormulas : wideFormulas;
     context.save();
-    context.font = `500 ${compact ? 12 : 15}px "DejaVu Sans Mono", ui-monospace, monospace`;
+    context.textAlign = 'center';
     context.textBaseline = 'middle';
-    context.fillStyle = light ? '#345b7d' : '#9cd5e3';
-    for (const [index, [label, left, top]] of formulas.entries()) {
-      const phase = speed * .68 + index * 1.25;
-      const drift = (compact ? 9 : 24) * Math.sin(phase);
-      const rightEdge = width - context.measureText(label).width - 10;
-      const x = Math.max(10, Math.min(rightEdge, left * width + drift));
-      const y = top * height + 7 * Math.cos(phase * .73);
-      context.globalAlpha = .46 + .12 * Math.sin(phase);
-      context.fillText(label, x, y);
+    for (const [index, formula] of formulas.entries()) {
+      const phase = speed * .95 + index * 1.25;
+      context.font = formula.font;
+      context.fillStyle = light ? '#345b7d' : index % 2 ? '#b5c9ff' : '#a9e2e6';
+      context.globalAlpha = .51 + .1 * Math.sin(phase);
+      context.fillText(formula.label, formula.x + formula.drift * Math.sin(phase), formula.y + 6 * Math.cos(phase * .73));
     }
     context.restore();
   };
@@ -107,6 +121,7 @@ export function startBackground() {
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     context.setTransform(scale, 0, 0, scale, 0, 0);
+    formulas = placeFormulas(context, canvas, content, width, height);
     draw(0);
     sync();
   };
