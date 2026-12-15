@@ -235,20 +235,27 @@ function setupProjects(projects) {
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 }
 
-function setupEvidence(projects) {
-  const candidates = projects.filter((project) => project.evidence?.bars?.length).slice(0, 4);
-  if (!candidates.length) return;
-  const options = byId('evidence-options');
-  const body = byId('evidence-body');
-  const select = (project) => {
-    options.querySelectorAll('button').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.id === project.id)));
+function evidenceSlide(project, index, count) {
+  const slide = element('div', 'evidence-slide');
+  slide.id = `evidence-slide-${index}`;
+  slide.setAttribute('role', 'group');
+  slide.setAttribute('aria-roledescription', 'slide');
+  slide.setAttribute('aria-label', `${index + 1} of ${count}`);
+  slide.inert = true;
+  slide.append(element('h3', 'evidence-title', project.title));
+
+  if (project.metric) {
     const metric = element('div', 'hero-metric');
     metric.append(element('strong', 'metric-value', project.metric), element('span', 'metric-label', project.metricLabel));
+    slide.append(metric);
+  }
+  const evidence = project.evidence;
+  if (evidence?.bars?.length) {
     const chart = element('div', 'chart');
     const bars = element('ul', 'chart-list');
-    bars.setAttribute('aria-label', `${project.evidence.title}. ${project.evidence.unit}.`);
-    const max = Math.max(1e-8, ...project.evidence.bars.map((row) => row.value));
-    for (const row of project.evidence.bars) {
+    bars.setAttribute('aria-label', `${evidence.title}. ${evidence.unit}.`);
+    const max = Math.max(1e-8, ...evidence.bars.map((row) => row.value));
+    for (const row of evidence.bars) {
       const item = element('li', 'chart-row');
       const track = element('span', 'chart-track');
       track.setAttribute('aria-hidden', 'true');
@@ -258,23 +265,125 @@ function setupEvidence(projects) {
       item.append(element('span', '', row.label), track, element('span', 'chart-number', row.display || row.value));
       bars.append(item);
     }
-    chart.append(element('p', 'chart-title', project.evidence.title), element('p', 'chart-unit', project.evidence.unit), bars);
-    const last = element('div', 'evidence-last');
-    const details = element('button', 'card-detail text-link', 'Project details →');
-    details.type = 'button';
-    details.addEventListener('click', () => projectDetails(project));
-    last.append(element('p', 'evidence-note', project.evidence.note), details);
-    body.replaceChildren(metric, chart, last);
+    chart.append(element('p', 'chart-title', evidence.title), element('p', 'chart-unit', evidence.unit), bars);
+    slide.append(chart);
+  } else {
+    slide.append(element('p', 'evidence-finding', project.finding || project.summary));
+  }
+
+  const last = element('div', 'evidence-last');
+  const details = element('button', 'card-detail text-link', 'Project details →');
+  details.type = 'button';
+  details.addEventListener('click', () => projectDetails(project));
+  if (evidence?.note) last.append(element('p', 'evidence-note', evidence.note));
+  last.append(details);
+  slide.append(last);
+  return slide;
+}
+
+function setupEvidence(projects) {
+  if (!projects.length) return;
+
+  const panel = byId('evidence-panel');
+  const options = byId('evidence-options');
+  const playButton = byId('evidence-play');
+  const position = byId('evidence-position');
+  const announcement = byId('evidence-announcement');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const hasMultiple = projects.length > 1;
+  const slideDelay = 6500;
+  const slides = projects.map((project, index) => evidenceSlide(project, index, projects.length));
+  let active = 0;
+  let timer;
+  let playbackChoice;
+  let hovered = false;
+  let keyboardFocus = false;
+  let inView = false;
+
+  const autoEnabled = () => playbackChoice ?? !reducedMotion.matches;
+  const canAdvance = () => hasMultiple && autoEnabled() && inView && !hovered && !keyboardFocus && !document.hidden && !dialog.open;
+  const schedule = () => {
+    clearTimeout(timer);
+    if (canAdvance()) timer = setTimeout(() => { if (canAdvance()) select(active + 1); }, slideDelay);
   };
-  options.replaceChildren(...candidates.map((project) => {
+  const select = (index, announce = false) => {
+    active = (index + projects.length) % projects.length;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== active;
+      slide.classList.toggle('is-active', i === active);
+      tabs[i].setAttribute('aria-pressed', String(i === active));
+    });
+    position.textContent = `${active + 1} / ${projects.length}`;
+    if (!options.hidden) {
+      const bounds = options.getBoundingClientRect();
+      const selected = tabs[active].getBoundingClientRect();
+      if (selected.left < bounds.left) options.scrollLeft += selected.left - bounds.left - 3;
+      if (selected.right > bounds.right) options.scrollLeft += selected.right - bounds.right + 3;
+    }
+    if (announce) announcement.textContent = `${active + 1} of ${projects.length}. ${projects[active].title}`;
+    schedule();
+  };
+  const tabs = projects.map((project, index) => {
     const tab = element('button', 'chip', project.tab || project.category || project.title);
     tab.type = 'button';
-    tab.dataset.id = project.id;
-    tab.addEventListener('click', () => select(project));
+    tab.setAttribute('aria-controls', slides[index].id);
+    tab.addEventListener('click', () => select(index, true));
     return tab;
-  }));
-  select(candidates[0]);
-  byId('evidence-panel').hidden = false;
+  });
+  byId('evidence-body').append(...slides);
+  options.append(...tabs);
+  options.hidden = playButton.hidden = byId('evidence-nav').hidden = !hasMultiple;
+  panel.hidden = false;
+  select(0);
+  if (!hasMultiple) return;
+
+  const syncPlayback = () => {
+    const label = autoEnabled() ? 'Pause' : 'Play';
+    playButton.dataset.paused = String(!autoEnabled());
+    byId('evidence-play-label').textContent = label;
+    playButton.setAttribute('aria-label', `${label} slideshow`);
+    schedule();
+  };
+  playButton.addEventListener('click', () => {
+    playbackChoice = !autoEnabled();
+    if (playbackChoice) keyboardFocus = false;
+    syncPlayback();
+  });
+  byId('evidence-prev').addEventListener('click', () => select(active - 1, true));
+  byId('evidence-next').addEventListener('click', () => select(active + 1, true));
+  panel.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'touch') return;
+    hovered = true;
+    schedule();
+  });
+  panel.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'touch') return;
+    hovered = false;
+    schedule();
+  });
+  panel.addEventListener('focusin', (event) => {
+    keyboardFocus = event.target.matches(':focus-visible');
+    schedule();
+  });
+  panel.addEventListener('focusout', (event) => {
+    if (panel.contains(event.relatedTarget)) return;
+    keyboardFocus = false;
+    schedule();
+  });
+  panel.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    keyboardFocus = true;
+    select(active + (event.key === 'ArrowLeft' ? -1 : 1), true);
+  });
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    schedule();
+  }).observe(panel);
+  document.addEventListener('visibilitychange', schedule);
+  dialog.addEventListener('close', schedule);
+  reducedMotion.addEventListener('change', syncPlayback);
+  syncPlayback();
 }
 
 startBackground();

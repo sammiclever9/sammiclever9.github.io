@@ -9,7 +9,7 @@ The portfolio runs on GitHub Pages at [sammiclever9.github.io](https://sammiclev
 3. Select **Copy JSON**. Open the [GitHub content editor](https://github.com/sammiclever9/sammiclever9.github.io/edit/main/portfolio.json), replace the contents with your copy, and commit to `main`.
 4. Open the live site after the Pages deployment finishes. The published site reads `portfolio.json` and updates its filters, project list, and inquiry topics from that file.
 
-You can also edit `portfolio.json` directly in GitHub. The photo field accepts a compatible image path and the browser editor can embed a resized WebP in the JSON. Projects can leave the optional results-panel chart blank. Put the projects you want to feature first. The panel shows up to four projects with charts.
+You can also edit `portfolio.json` directly in GitHub. The photo field accepts a compatible image path and the browser editor can embed a resized WebP in the JSON. The results slideshow includes every project in the order listed, using the key finding when there is no chart. Hover to pause the rotation, or use the Pause and navigation buttons on a touch screen.
 
 ## Public contact
 

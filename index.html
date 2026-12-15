@@ -44,10 +44,21 @@
             <a class="button secondary" href="https://github.com/sammiclever9" data-social="github">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <aside class="evidence-panel" aria-labelledby="evidence-heading" id="evidence-panel" hidden>
-          <div class="evidence-top"><h2 id="evidence-heading">Explore a result</h2><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
-          <div class="evidence-options" id="evidence-options" role="group" aria-label="Select a project result"></div>
-          <div class="evidence-body" id="evidence-body" aria-live="polite"></div>
+        <aside class="evidence-panel" role="region" aria-roledescription="carousel" aria-labelledby="evidence-heading" id="evidence-panel" hidden>
+          <div class="evidence-top">
+            <h2 id="evidence-heading">Explore results</h2>
+            <button class="evidence-play" id="evidence-play" type="button" aria-controls="evidence-body" hidden><span class="motion-symbol" aria-hidden="true"></span><span id="evidence-play-label">Pause</span></button>
+          </div>
+          <div class="evidence-options" id="evidence-options" role="group" aria-label="Choose a project" hidden></div>
+          <div class="evidence-body" id="evidence-body"></div>
+          <div class="evidence-nav" id="evidence-nav" hidden>
+            <span id="evidence-position" aria-hidden="true"></span>
+            <div class="evidence-arrows" role="group" aria-label="Slideshow navigation">
+              <button type="button" class="evidence-step" id="evidence-prev" aria-label="Previous project" aria-controls="evidence-body"><span class="evidence-arrow previous" aria-hidden="true"></span></button>
+              <button type="button" class="evidence-step" id="evidence-next" aria-label="Next project" aria-controls="evidence-body"><span class="evidence-arrow" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <span class="sr-only" id="evidence-announcement" aria-live="polite" aria-atomic="true"></span>
         </aside>
         <button class="motion-toggle" id="motion-toggle" type="button" hidden><span aria-hidden="true" class="motion-symbol"></span><span id="motion-label">Pause background</span></button>
       </div>
@@ -123,7 +134,10 @@
     </section>
   </main>
   <footer class="site-footer">
-    <div class="wrap footer-inner"><span data-name>Samuel Bediako</span><a href="edit.html">Portfolio editor</a></div>
+    <div class="wrap footer-inner">
+      <span data-name>Samuel Bediako</span>
+      <div class="footer-links"><a href="edit.html">Portfolio editor</a><a class="button secondary back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+    </div>
   </footer>
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
     <div class="dialog-shell">

@@ -1,3 +1,23 @@
+const wideFormulas = [
+  ['ŷ = β₀ + β₁x', .08, .09],
+  ['P(A | B)', .32, .12],
+  ['MAE = Σ |eᵢ| / n', .58, .07],
+  ['R² = 1 − SSE/SST', .81, .13],
+  ['σ²', .025, .69],
+  ['0.05', .14, .88],
+  ['z = (x − μ) / σ', .39, .91],
+  ['E[Y | X]', .65, .88],
+  ['√MSE', .87, .84],
+];
+
+const compactFormulas = [
+  ['ŷ = β₀ + β₁x', .09, .028],
+  ['P(A | B)', .63, .034],
+  ['0.05', .16, .928],
+  ['E[Y | X]', .60, .946],
+  ['MAE = Σ |eᵢ| / n', .12, .971],
+];
+
 export function startBackground() {
   const canvas = document.getElementById('hero-motion');
   const context = canvas?.getContext('2d');
@@ -42,6 +62,23 @@ export function startBackground() {
       context.arc(tip, y, 2.15, 0, Math.PI * 2);
       context.fill();
     }
+
+    const compact = width <= 860;
+    const formulas = compact ? compactFormulas : wideFormulas;
+    context.save();
+    context.font = `500 ${compact ? 12 : 15}px "DejaVu Sans Mono", ui-monospace, monospace`;
+    context.textBaseline = 'middle';
+    context.fillStyle = light ? '#345b7d' : '#9cd5e3';
+    for (const [index, [label, left, top]] of formulas.entries()) {
+      const phase = speed * .68 + index * 1.25;
+      const drift = (compact ? 9 : 24) * Math.sin(phase);
+      const rightEdge = width - context.measureText(label).width - 10;
+      const x = Math.max(10, Math.min(rightEdge, left * width + drift));
+      const y = top * height + 7 * Math.cos(phase * .73);
+      context.globalAlpha = .46 + .12 * Math.sin(phase);
+      context.fillText(label, x, y);
+    }
+    context.restore();
   };
 
   const canMove = () => !paused && !reduced.matches && visible && !document.hidden;
