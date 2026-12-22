@@ -47,6 +47,96 @@
   ],
   "projects": [
     {
+      "id": "data-loading-factorial-experiment",
+      "title": "Data Loading Speed Experiment",
+      "category": "Experiments",
+      "tab": "Data loading",
+      "summary": "Tested how file format, row count, and columns read affect load time in a randomized 2×2×2 factorial experiment with 40 runs.",
+      "finding": "Parquet loaded faster than CSV in all four matched comparisons, with speedups from about 3× to 44×. The largest gain came from reading 2 of 20 columns in the 100,000-row dataset.",
+      "scope": "The experiment ran all eight settings in each of five blocks. Three of five predictions made before data collection held up, and a bootstrap check supported the model intervals. The benchmark used synthetic data and repeated reads with a warm cache on one computer.",
+      "tools": [
+        "R",
+        "DuckDB",
+        "Parquet",
+        "Experimental Design",
+        "Power BI"
+      ],
+      "metric": "≈44×",
+      "metricLabel": "largest Parquet speedup compared with CSV",
+      "image": "assets/data-loading-dashboard.png",
+      "imageAlt": "Power BI dashboard comparing CSV and Parquet load times by row count and number of columns read.",
+      "repository": "https://github.com/sammiclever9/data-loading-factorial-experiment",
+      "evidence": {
+        "title": "Parquet speedup by workload",
+        "unit": "CSV load time divided by Parquet load time",
+        "note": "Each comparison uses the same rows and columns. Results reflect repeated reads with a warm cache.",
+        "bars": [
+          {
+            "label": "100K rows · 2 cols",
+            "value": 43.54,
+            "display": "44×"
+          },
+          {
+            "label": "100K rows · 20 cols",
+            "value": 5.53,
+            "display": "5.5×"
+          },
+          {
+            "label": "1M rows · 2 cols",
+            "value": 24.23,
+            "display": "24×"
+          },
+          {
+            "label": "1M rows · 20 cols",
+            "value": 3.17,
+            "display": "3.2×"
+          }
+        ]
+      }
+    },
+    {
+      "id": "heart-failure-survival-analysis",
+      "title": "Heart Failure Survival Analysis",
+      "category": "Survival analysis",
+      "tab": "Heart failure",
+      "summary": "Analyzed follow-up for 299 patients in the UCI Heart Failure Clinical Records dataset using survival curves and Cox regression.",
+      "finding": "The study recorded 96 deaths, and estimated 90-day survival was 76.3%. In an exploratory analysis after day 30, patients with an ejection fraction of 30% or lower had a higher rate of death than those at 45% or higher (adjusted hazard ratio 3.42, 95% CI 1.69–6.95). Older age and higher serum creatinine were also associated with higher mortality.",
+      "scope": "The study defined the ejection fraction groups and chose the day-30 split after inspecting the survival curves. Some model checks still indicated that associations varied over time. The results describe this cohort, and the model has yet to be tested in another.",
+      "tools": [
+        "R",
+        "Kaplan–Meier",
+        "Cox regression",
+        "Power BI"
+      ],
+      "metric": "76.3%",
+      "metricLabel": "estimated overall survival at 90 days",
+      "image": "assets/heart-failure-dashboard.png",
+      "imageAlt": "Power BI dashboard showing survival curves by ejection fraction and adjusted hazard ratios.",
+      "repository": "https://github.com/sammiclever9/heart-failure-survival-analysis",
+      "evidence": {
+        "title": "Estimated 90-day survival by ejection fraction",
+        "unit": "Unadjusted Kaplan–Meier estimates",
+        "note": "Ejection fraction (EF) is the percentage of blood pumped out of the left ventricle with each beat.",
+        "bars": [
+          {
+            "label": "EF ≤30%",
+            "value": 62,
+            "display": "62.0%"
+          },
+          {
+            "label": "EF 31–44%",
+            "value": 84.1,
+            "display": "84.1%"
+          },
+          {
+            "label": "EF ≥45%",
+            "value": 80.2,
+            "display": "80.2%"
+          }
+        ]
+      }
+    },
+    {
       "id": "retail-sales",
       "title": "Retail Sales Data Pipeline",
       "category": "Data engineering",
