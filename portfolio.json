@@ -63,7 +63,7 @@
       ],
       "metric": "≈44×",
       "metricLabel": "largest Parquet speedup compared with CSV",
-      "image": "assets/data-loading-dashboard.png",
+      "image": "assets/data-loading-dashboard-v2.png",
       "imageAlt": "Power BI dashboard comparing CSV and Parquet load times by row count and number of columns read.",
       "repository": "https://github.com/sammiclever9/data-loading-factorial-experiment",
       "evidence": {
