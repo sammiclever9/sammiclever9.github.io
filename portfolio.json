@@ -60,7 +60,7 @@
       "image": "assets/production-ledger-powerbi.png",
       "imageAlt": "Native Power BI report showing production data intake, review reasons and the queue of shifts needing investigation.",
       "repository": "https://github.com/sammiclever9/production-data-engineering-intelligence",
-      "studio": "https://cleverstreams.knitcinch256.chatgpt.site/production-data-engineering-studio.html",
+      "studio": "https://cleverstreams.com/production-data-engineering-studio.html",
       "release": "https://github.com/sammiclever9/production-data-engineering-intelligence/archive/fe3e2f543f5549da329e359d52ecc37ab3d647d7.zip",
       "releaseLabel": "Source ZIP",
       "evidence": {
@@ -87,7 +87,7 @@
       "image": "assets/plant-energy-powerbi.png",
       "imageAlt": "Native Power BI report comparing hourly energy forecast errors with the previous-week baseline on held-out steel-mill data.",
       "repository": "https://github.com/sammiclever9/plant-energy-intelligence",
-      "studio": "https://cleverstreams.knitcinch256.chatgpt.site/plant-energy-studio.html",
+      "studio": "https://cleverstreams.com/plant-energy-studio.html",
       "release": "https://github.com/sammiclever9/plant-energy-intelligence/archive/be0aa3075ad5852b72c4932e3abe38a86babc696.zip",
       "releaseLabel": "Source ZIP",
       "evidence": {
@@ -114,7 +114,7 @@
       "image": "assets/predictive-maintenance-powerbi.png",
       "imageAlt": "Native Power BI report comparing the timing and review workload of two vibration alert policies in the IMS bearing experiment.",
       "repository": "https://github.com/sammiclever9/predictive-maintenance-intelligence",
-      "studio": "https://cleverstreams.knitcinch256.chatgpt.site/predictive-maintenance-studio.html",
+      "studio": "https://cleverstreams.com/predictive-maintenance-studio.html",
       "release": "https://github.com/sammiclever9/predictive-maintenance-intelligence/archive/a7c8eda098b82cb44abbe01ebc267bb8032fa6d2.zip",
       "releaseLabel": "Source ZIP",
       "evidence": {
