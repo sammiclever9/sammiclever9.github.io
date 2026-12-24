@@ -47,6 +47,87 @@
   ],
   "projects": [
     {
+      "id": "production-data-engineering-intelligence",
+      "title": "Production Data Engineering Intelligence",
+      "category": "Data engineering",
+      "tab": "Shift records",
+      "summary": "Built a shift ledger that checks revised and duplicate readings against the production schedule. Supervisors can trace a discrepancy back to the hourly records that caused it.",
+      "finding": "The pipeline audited 133 deliveries against 128 scheduled line-hours. Nine of 16 shifts had enough evidence to reconcile. Across those nine, the net discrepancy was −4 units, but adding the sizes of the discrepancies gave 32 units. The net alone hides what needs review.",
+      "scope": "All records are synthetic. Seven shifts had missing or conflicting evidence, so their reconciliation results are blank, not zero. Unresolved units are not a measure of scrap, lost money, or operator performance. SQLite and local PySpark produced matching records.",
+      "tools": ["Python", "SQLite", "PySpark", "Power BI"],
+      "metric": "9 of 16",
+      "metricLabel": "shifts had enough evidence to reconcile",
+      "image": "assets/production-ledger-powerbi.png",
+      "imageAlt": "Native Power BI report showing production data intake, review reasons and the queue of shifts needing investigation.",
+      "repository": "https://github.com/sammiclever9/production-data-engineering-intelligence",
+      "studio": "https://cleverstreams.knitcinch256.chatgpt.site/production-data-engineering-studio.html",
+      "release": "https://github.com/sammiclever9/production-data-engineering-intelligence/archive/fe3e2f543f5549da329e359d52ecc37ab3d647d7.zip",
+      "releaseLabel": "Source ZIP",
+      "evidence": {
+        "title": "Which shifts could be reconciled?",
+        "unit": "Number of shifts in the simulated schedule",
+        "note": "The seven incomplete shifts stay visible in the review queue rather than being treated as zero.",
+        "bars": [
+          {"label": "Complete", "value": 9, "display": "9"},
+          {"label": "Incomplete", "value": 7, "display": "7"}
+        ]
+      }
+    },
+    {
+      "id": "plant-energy-intelligence",
+      "title": "Plant Energy Intelligence",
+      "category": "Forecasting",
+      "tab": "Plant energy",
+      "summary": "Used 35,040 public steel-mill meter readings to forecast tomorrow’s hourly electricity use. Compared the forecast with a simple plan: use the same hour from last week.",
+      "finding": "On 1,464 held-out hours in November and December 2018, gradient-boosted trees cut mean absolute forecast error from 48.19 to 33.83 kWh. The forecast identified the day’s peak hour on only 13 of 61 days.",
+      "scope": "This historical benchmark uses real UCI meter data from one steel mill. Lower forecast error does not mean lower energy consumption or cost, and the peak-hour result limits how the forecast should be used.",
+      "tools": ["Python", "SQLite", "scikit-learn", "Power BI"],
+      "metric": "29.79%",
+      "metricLabel": "lower average hourly forecast error than using last week",
+      "image": "assets/plant-energy-powerbi.png",
+      "imageAlt": "Native Power BI report comparing hourly energy forecast errors with the previous-week baseline on held-out steel-mill data.",
+      "repository": "https://github.com/sammiclever9/plant-energy-intelligence",
+      "studio": "https://cleverstreams.knitcinch256.chatgpt.site/plant-energy-studio.html",
+      "release": "https://github.com/sammiclever9/plant-energy-intelligence/archive/be0aa3075ad5852b72c4932e3abe38a86babc696.zip",
+      "releaseLabel": "Source ZIP",
+      "evidence": {
+        "title": "How far off was the hourly forecast?",
+        "unit": "Mean absolute error in kWh · lower is better",
+        "note": "Same 1,464 test hours for both forecasts. This measures error, not energy savings.",
+        "bars": [
+          {"label": "Last week", "value": 48.19, "display": "48.19"},
+          {"label": "Boosted trees", "value": 33.83, "display": "33.83"}
+        ]
+      }
+    },
+    {
+      "id": "predictive-maintenance-intelligence",
+      "title": "Predictive Maintenance Intelligence",
+      "category": "Machine learning",
+      "tab": "Bearing alerts",
+      "summary": "Replayed public vibration measurements from a four-bearing laboratory rig. Compared a simple vibration threshold with an Isolation Forest model to see when each would ask for inspection.",
+      "finding": "On the bearing with a documented endpoint fault, the threshold first alerted 66 h 20 min before recording ended, versus 64 h 20 min for Isolation Forest. Both methods generated six alert episodes and flagged all three companion bearings.",
+      "scope": "This is a retrospective analysis of one University of Cincinnati IMS experiment hosted by NASA. The timing is relative to the last recording, not the unknown moment of failure. The companions were not verified healthy; the replay does not establish which method is more accurate.",
+      "tools": ["Python", "SQLite", "scikit-learn", "Power BI"],
+      "metric": "6 each",
+      "metricLabel": "alert episodes across all four bearings with either method",
+      "image": "assets/predictive-maintenance-powerbi.png",
+      "imageAlt": "Native Power BI report comparing the timing and review workload of two vibration alert policies in the IMS bearing experiment.",
+      "repository": "https://github.com/sammiclever9/predictive-maintenance-intelligence",
+      "studio": "https://cleverstreams.knitcinch256.chatgpt.site/predictive-maintenance-studio.html",
+      "release": "https://github.com/sammiclever9/predictive-maintenance-intelligence/archive/a7c8eda098b82cb44abbe01ebc267bb8032fa6d2.zip",
+      "releaseLabel": "Source ZIP",
+      "evidence": {
+        "title": "When did the first alert appear on bearing 1?",
+        "unit": "Hours and minutes before the last recording",
+        "note": "An earlier signal on this rig is not proof of better diagnosis or a prediction of remaining life.",
+        "bars": [
+          {"label": "RMS threshold", "value": 3980, "display": "66 h 20 min"},
+          {"label": "Isolation Forest", "value": 3860, "display": "64 h 20 min"}
+        ]
+      }
+    },
+    {
       "id": "data-loading-factorial-experiment",
       "title": "Data Loading Speed Experiment",
       "category": "Experiments",

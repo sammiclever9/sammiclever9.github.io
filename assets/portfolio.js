@@ -113,6 +113,16 @@ function setupContact({ profile: person, projects }) {
   });
 }
 
+function appendStudio(container, project, className) {
+  const url = externalUrl(project.studio);
+  if (!url) return;
+  const studio = link(url, 'Launch Studio ↗', className);
+  studio.target = '_blank';
+  studio.rel = 'noopener noreferrer';
+  studio.setAttribute('aria-label', `Launch Studio: ${project.title} (opens in a new tab)`);
+  container.append(studio);
+}
+
 function projectDetails(project) {
   const content = byId('dialog-content');
   const title = element('h2', '', project.title);
@@ -120,6 +130,7 @@ function projectDetails(project) {
   const actionRow = element('div', 'dialog-links');
   const repo = externalUrl(project.repository);
   const release = externalUrl(project.release);
+  appendStudio(actionRow, project, 'button secondary');
   if (repo) actionRow.append(link(repo, 'View source ↗', 'button secondary'));
   if (release) actionRow.append(link(release, `${project.releaseLabel || 'Release'} ↗`, 'button secondary'));
   const ask = element('button', 'button primary', 'Ask about this project');
@@ -184,6 +195,7 @@ function projectCard(project, index) {
   details.setAttribute('aria-label', `Project details: ${project.title}`);
   details.addEventListener('click', () => projectDetails(project));
   actions.append(details);
+  appendStudio(actions, project);
   const repo = externalUrl(project.repository);
   const release = externalUrl(project.release);
   if (repo) actions.append(link(repo, 'GitHub ↗'));

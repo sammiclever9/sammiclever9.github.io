@@ -12,7 +12,8 @@ const projectFields = [
   ['summary', 'Summary', 'textarea'], ['finding', 'Key finding', 'textarea'], ['scope', 'How to read the result', 'textarea'],
   ['metric', 'Headline number', 'text'], ['metricLabel', 'What the number measures', 'text'],
   ['tools', 'Tools, separated by commas', 'text'],
-  ['repository', 'GitHub repository URL', 'url'], ['release', 'Release URL', 'url'],
+  ['repository', 'GitHub repository URL', 'url'], ['studio', 'Launch Studio URL (optional)', 'url'],
+  ['release', 'Release or source download URL', 'url'],
   ['releaseLabel', 'Release label', 'text'], ['image', 'Dashboard image URL or assets path', 'text'],
   ['imageAlt', 'Dashboard image description', 'text'],
 ];
@@ -161,6 +162,7 @@ function validatedContent() {
       throw new Error(`Enter a title, category, summary, and key finding for ${project.title || 'the new project'}.`);
     }
     if (!externalUrl(project.repository)) throw new Error(`Enter an HTTPS repository URL for ${project.title}.`);
+    if (project.studio && !externalUrl(project.studio)) throw new Error(`Enter an HTTPS Launch Studio URL for ${project.title}.`);
     if (project.release && !externalUrl(project.release)) throw new Error(`Enter an HTTPS release URL for ${project.title}.`);
     if (project.image && !imageUrl(project.image)) throw new Error(`Use an HTTPS image URL or a path in assets for ${project.title}.`);
     if (project.evidence?.bars?.length) {
