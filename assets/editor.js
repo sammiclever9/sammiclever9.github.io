@@ -12,9 +12,9 @@ const projectFields = [
   ['summary', 'Summary', 'textarea'], ['finding', 'Key finding', 'textarea'], ['scope', 'How to read the result', 'textarea'],
   ['metric', 'Headline number', 'text'], ['metricLabel', 'What the number measures', 'text'],
   ['tools', 'Tools, separated by commas', 'text'],
-  ['repository', 'GitHub repository URL', 'url'], ['hub', 'Intelligence Hub URL (optional)', 'url'], ['studio', 'Launch Studio URL (optional)', 'url'], ['planner', 'Trial Planner URL (optional)', 'url'],
+  ['repository', 'GitHub repository URL', 'url'], ['hub', 'Intelligence Hub URL (optional)', 'url'], ['studio', 'Launch Studio URL (optional)', 'url'], ['planner', 'Trial Planner URL (optional)', 'url'], ['monitor', 'Capacity Monitor URL (optional)', 'url'],
   ['release', 'Release or source download URL', 'url'],
-  ['dataDownload', 'Synthetic dataset download URL (optional)', 'url'], ['previousRelease', 'Previous release URL (optional)', 'url'], ['currentRelease', 'Release notes URL (optional)', 'url'],
+  ['dataDownload', 'Synthetic dataset download URL (optional)', 'url'], ['previousRelease', 'Previous release URL (optional)', 'url'], ['currentRelease', 'Release notes URL (optional)', 'url'], ['compareRelease', 'Version comparison URL (optional)', 'url'],
   ['releaseLabel', 'Release label', 'text'], ['image', 'Dashboard image URL or assets path', 'text'],
   ['imageAlt', 'Dashboard image description', 'text'],
 ];
@@ -166,7 +166,7 @@ function validatedContent() {
     if (project.hub && !externalUrl(project.hub)) throw new Error(`Enter an HTTPS Intelligence Hub URL for ${project.title}.`);
     if (project.studio && !externalUrl(project.studio)) throw new Error(`Enter an HTTPS Launch Studio URL for ${project.title}.`);
     if (project.release && !externalUrl(project.release)) throw new Error(`Enter an HTTPS release URL for ${project.title}.`);
-    for (const key of ['dataDownload', 'previousRelease', 'currentRelease', 'planner']) {
+    for (const key of ['dataDownload', 'previousRelease', 'currentRelease', 'planner', 'monitor', 'compareRelease']) {
       if (project[key] && !externalUrl(project[key])) throw new Error(`Enter an HTTPS URL for ${project.title}.`);
     }
     if (project.image && !imageUrl(project.image)) throw new Error(`Use an HTTPS image URL or a path in assets for ${project.title}.`);

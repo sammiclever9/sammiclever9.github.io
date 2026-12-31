@@ -114,7 +114,7 @@ function setupContact({ profile: person, projects }) {
 }
 
 function appendProjectPages(container, project, className) {
-  for (const [key, label] of [['hub', 'Intelligence Hub'], ['studio', 'Launch Studio'], ['planner', 'Trial Planner']]) {
+  for (const [key, label] of [['hub', 'Intelligence Hub'], ['studio', 'Launch Studio'], ['planner', 'Trial Planner'], ['monitor', 'Capacity Monitor']]) {
     const url = externalUrl(project[key]);
     if (!url) continue;
     const page = link(url, `${label} ↗`, className);
@@ -145,6 +145,8 @@ function projectDetails(project) {
   const previousVersion = externalUrl(project.previousRelease);
   if (currentVersion) actionRow.append(link(currentVersion, 'Release notes ↗', 'button secondary'));
   if (previousVersion) actionRow.append(link(previousVersion, 'Previous release ↗', 'button secondary'));
+  const compare = externalUrl(project.compareRelease);
+  if (compare) actionRow.append(link(compare, 'Compare versions ↗', 'button secondary'));
   const ask = element('button', 'button primary', 'Ask about this project');
   ask.type = 'button';
   ask.addEventListener('click', () => {

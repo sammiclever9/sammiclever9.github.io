@@ -94,41 +94,55 @@
       "id": "retail-conversion-intelligence",
       "title": "Retail Conversion Intelligence",
       "category": "Machine learning",
-      "tab": "Purchase ranking",
-      "summary": "Can browsing activity distinguish visits that end in a purchase? An audited SQL pipeline follows 12,330 public retail sessions, then tests a purchase-ranking model on two later months.",
-      "finding": "Average precision on 4,725 November–December sessions was 0.342 versus 0.207 for a constant score. At the cutoff set in October, 357 of 967 flagged sessions ended in a purchase (36.9%); the list captured 357 of the 976 purchases.",
-      "scope": "This is a retrospective ranking of completed sessions, not a real-time targeting system. Better ranking did not mean better probabilities: the calibration step worsened held-out Brier score. No sales lift was measured.",
+      "tab": "Retail review capacity",
+      "summary": "If an analyst could review only 100 completed shopping sessions per month, how many buyers would be on the list? Compare a model-ranked list with random selection.",
+      "finding": "Among the 100 highest-ranked completed sessions, 47 ended in a purchase in November and 25 in December. Random selection would find 25.35 and 12.51 on average, respectively. Sales were observed, not caused by the ranking.",
+      "scope": "V1.1 revisits the same 4,725 held-out sessions. The V1.0 model had average precision of 0.342 versus 0.207 for a constant score. Its October cutoff flagged 967 sessions and identified 357 of the 976 purchases. Calibration worsened the held-out Brier score.",
       "tools": [
         "Python",
         "SQL",
         "scikit-learn"
       ],
-      "metric": "36.9%",
-      "metricLabel": "of flagged sessions ended in a purchase",
-      "imageAlt": "Observed purchase rates by month and held-out review precision for November and December.",
+      "metric": "47 vs 25",
+      "metricLabel": "buyers among the top 100 sessions in November and December, respectively",
+      "imageAlt": "Observed buyers among the highest-ranked shopping sessions compared with random review at different monthly capacities.",
       "evidence": {
-        "title": "How well did the model rank purchases?",
-        "unit": "Average precision on 4,725 held-out sessions; higher is better",
-        "note": "The baseline assigns everyone the same score. The model ranks completed visits; it does not measure sales lift.",
+        "title": "How many buyers appear in 100 reviews?",
+        "unit": "Purchasing sessions per 100 completed sessions reviewed",
+        "note": "Ranked counts are observed. Random counts are expected averages, not outcomes of a second trial. The two months are from the original holdout.",
         "bars": [
           {
-            "label": "Model",
-            "value": 0.342,
-            "display": "0.342"
+            "label": "Nov: ranked",
+            "value": 47,
+            "display": "47"
           },
           {
-            "label": "Baseline",
-            "value": 0.207,
-            "display": "0.207"
+            "label": "Nov: random",
+            "value": 25.35,
+            "display": "25.35"
+          },
+          {
+            "label": "Dec: ranked",
+            "value": 25,
+            "display": "25"
+          },
+          {
+            "label": "Dec: random",
+            "value": 12.51,
+            "display": "12.51"
           }
         ]
       },
-      "image": "assets/retail-conversion-intelligence.png",
+      "image": "https://sammiclever9.github.io/studios/retail-conversion-intelligence/capacity-monitor.png",
       "repository": "https://github.com/sammiclever9/retail-conversion-intelligence",
       "hub": "https://sammiclever9.github.io/studios/retail-conversion-intelligence/index.html",
       "studio": "https://sammiclever9.github.io/studios/retail-conversion-intelligence/studio.html",
-      "release": "https://github.com/sammiclever9/retail-conversion-intelligence/archive/1e88a09dcf349d832d70cbeb67ec1d05ffca06d2.zip",
-      "releaseLabel": "Source ZIP"
+      "release": "https://github.com/sammiclever9/retail-conversion-intelligence/archive/011f143eea1f509a3ba231acfdaa681a9b009752.zip",
+      "releaseLabel": "V1.1 code ZIP",
+      "monitor": "https://sammiclever9.github.io/studios/retail-conversion-intelligence/monitor.html",
+      "previousRelease": "https://github.com/sammiclever9/retail-conversion-intelligence/releases/tag/v1.0.0",
+      "currentRelease": "https://github.com/sammiclever9/retail-conversion-intelligence/releases/tag/v1.1.0",
+      "compareRelease": "https://github.com/sammiclever9/retail-conversion-intelligence/compare/v1.0.0...v1.1.0"
     },
     {
       "id": "marketplace-experimentation-intelligence",
