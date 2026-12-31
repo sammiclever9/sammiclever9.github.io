@@ -47,6 +47,46 @@
   ],
   "projects": [
     {
+      "id": "high-volume-pipeline-throughput-lab",
+      "title": "High-Volume Pipeline Throughput Lab",
+      "category": "Data engineering",
+      "tab": "Transfer throughput",
+      "summary": "Do extra transfer workers still save time once you verify the result? Sixteen controlled transfers of 4.5 million synthetic telemetry rows compare one worker with four.",
+      "finding": "Four workers delivered a 1.58× median paired speedup to verified commit with no added wait; with 20 ms added per part, the speedup was 2.49×. Including a separate post-commit audit cut those gains to 1.15× and 1.37×, respectively.",
+      "scope": "The experiment moved 271.4 MB of compressed data per trial over a single host’s loopback interface. The added wait is simulated request latency, not measured internet latency. No AWS or production infrastructure was benchmarked.",
+      "tools": [
+        "Python",
+        "Multipart transfers",
+        "Integrity checks"
+      ],
+      "metric": "2.49×",
+      "metricLabel": "speedup to verified commit at 20 ms added wait",
+      "imageAlt": "Measured transfer and verification results for the synthetic high-volume pipeline.",
+      "evidence": {
+        "title": "Where did the time savings go?",
+        "unit": "Median paired speedup; four workers versus one, with 20 ms added wait per part",
+        "note": "Comparing transfer alone overstates the gain once a second read verifies the complete object. A speedup of 1× would mean no time saved.",
+        "bars": [
+          {
+            "label": "Through commit",
+            "value": 2.49,
+            "display": "2.49×"
+          },
+          {
+            "label": "Including audit",
+            "value": 1.37,
+            "display": "1.37×"
+          }
+        ]
+      },
+      "image": "https://sammiclever9.github.io/studios/high-volume-pipeline-throughput-lab/throughput.png",
+      "repository": "https://github.com/sammiclever9/high-volume-pipeline-throughput-lab",
+      "hub": "https://sammiclever9.github.io/studios/high-volume-pipeline-throughput-lab/index.html",
+      "studio": "https://sammiclever9.github.io/studios/high-volume-pipeline-throughput-lab/studio.html",
+      "release": "https://github.com/sammiclever9/high-volume-pipeline-throughput-lab/archive/5668188a62861608f7634d47d2ba9552d94f2e08.zip",
+      "releaseLabel": "Source ZIP"
+    },
+    {
       "id": "retail-conversion-intelligence",
       "title": "Retail Conversion Intelligence",
       "category": "Machine learning",
