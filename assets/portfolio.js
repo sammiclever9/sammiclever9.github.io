@@ -125,6 +125,11 @@ function appendProjectPages(container, project, className) {
   }
 }
 
+function appendProjectData(container, project, className) {
+  const href = externalUrl(project.dataDownload);
+  if (href) container.append(link(href, project.dataDownloadLabel || 'Download synthetic data', className));
+}
+
 function projectDetails(project) {
   const content = byId('dialog-content');
   const title = element('h2', '', project.title);
@@ -135,6 +140,11 @@ function projectDetails(project) {
   appendProjectPages(actionRow, project, 'button secondary');
   if (repo) actionRow.append(link(repo, 'View source ↗', 'button secondary'));
   if (release) actionRow.append(link(release, `${project.releaseLabel || 'Release'} ↗`, 'button secondary'));
+  appendProjectData(actionRow, project, 'button secondary');
+  const currentVersion = externalUrl(project.currentRelease);
+  const previousVersion = externalUrl(project.previousRelease);
+  if (currentVersion) actionRow.append(link(currentVersion, 'Release notes ↗', 'button secondary'));
+  if (previousVersion) actionRow.append(link(previousVersion, 'Previous release ↗', 'button secondary'));
   const ask = element('button', 'button primary', 'Ask about this project');
   ask.type = 'button';
   ask.addEventListener('click', () => {
@@ -202,6 +212,7 @@ function projectCard(project, index) {
   const release = externalUrl(project.release);
   if (repo) actions.append(link(repo, 'GitHub ↗'));
   if (release) actions.append(link(release, `${project.releaseLabel || 'Release'} ↗`));
+  appendProjectData(actions, project);
   body.append(actions);
   card.append(body);
   return card;
