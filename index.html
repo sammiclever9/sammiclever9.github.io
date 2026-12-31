@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-palette="monochrome">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Samuel Bediako’s portfolio in applied statistics, forecasting, data engineering, and business intelligence. Explore reproducible projects and their results.">
-  <meta name="theme-color" content="#0b1220">
+  <meta name="theme-color" content="#111111">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Samuel Bediako | Data Portfolio">
   <meta property="og:description" content="Reproducible analysis, verified data pipelines, and dashboards that explain the findings.">
   <meta property="og:url" content="https://sammiclever9.github.io/">
   <link rel="canonical" href="https://sammiclever9.github.io/">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <script src="assets/appearance.js"></script>
-  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/appearance.js?v=mono1"></script>
+  <link rel="stylesheet" href="assets/site.css?v=mono1">
   <script type="module" src="assets/portfolio.js?v=f969f5c706"></script>
   <title>Samuel Bediako | Data Portfolio</title>
 </head>
@@ -29,7 +29,16 @@
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="theme-toggle" type="button" data-theme-toggle hidden><span class="theme-icon" aria-hidden="true"></span><span data-theme-label>Light mode</span></button>
+      <div class="appearance-tools">
+        <label class="palette-control" hidden>
+          <span class="sr-only">Color palette</span>
+          <select data-palette-select>
+            <option value="monochrome">Classic Monochrome</option>
+            <option value="original">Original Color</option>
+          </select>
+        </label>
+        <button class="theme-toggle" type="button" data-theme-toggle hidden><span class="theme-icon" aria-hidden="true"></span><span data-theme-label>Light mode</span></button>
+      </div>
     </div>
   </header>
   <div class="preview-notice" id="preview-notice" hidden>You’re viewing your local draft. <a href="edit.html">Return to the portfolio editor</a></div>

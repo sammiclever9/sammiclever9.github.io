@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-palette="monochrome">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <script src="assets/appearance.js"></script>
-  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/appearance.js?v=mono1"></script>
+  <link rel="stylesheet" href="assets/site.css?v=mono1">
   <script type="module" src="assets/editor.js?v=32f03e4343"></script>
   <title>Portfolio Editor | Samuel Bediako</title>
 </head>
@@ -15,7 +16,16 @@
   <header class="site-header"><div class="wrap header-inner">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">SB</span><span>Samuel Bediako</span></a>
     <nav class="main-nav" aria-label="Main navigation"><a href="./">View portfolio</a></nav>
-    <button class="theme-toggle" type="button" data-theme-toggle hidden><span class="theme-icon" aria-hidden="true"></span><span data-theme-label>Light mode</span></button>
+    <div class="appearance-tools">
+      <label class="palette-control" hidden>
+        <span class="sr-only">Color palette</span>
+        <select data-palette-select>
+          <option value="monochrome">Classic Monochrome</option>
+          <option value="original">Original Color</option>
+        </select>
+      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden><span class="theme-icon" aria-hidden="true"></span><span data-theme-label>Light mode</span></button>
+    </div>
   </div></header>
   <main id="editor-main" class="wrap section editor-main" tabindex="-1">
     <h1>Portfolio editor</h1>
