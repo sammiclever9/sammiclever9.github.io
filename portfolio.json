@@ -134,46 +134,49 @@
       "id": "marketplace-experimentation-intelligence",
       "title": "Marketplace Experimentation Intelligence",
       "category": "Experiments",
-      "tab": "Dispatch trade-off",
-      "summary": "Would a new dispatch policy deserve a wider trial? A synthetic marketplace switches policies within zone-days to measure both additional orders and the risk of late deliveries.",
-      "finding": "Across 160 randomized zone-day pairs, conversion rose 2.23 percentage points (95% interval: 1.31–3.14). Late orders per 100 arrivals rose 0.39 points (0.17–0.62). The upper limit exceeded the 0.35-point safety margin, so the decision was to hold expansion.",
-      "scope": "All orders, zones and assignments are simulated. The interval does not prove that true harm is above the margin; it means the experiment could not rule it out. These are not results from a real delivery platform.",
+      "tab": "Dispatch trial design",
+      "summary": "How large should the next dispatch trial be? Explore 224 simulated designs and see how often a trial detects more orders while ruling out too many late deliveries.",
+      "finding": "Assuming 1.50 more orders and 0.15 more late orders per 100 eligible arrivals, 33.64% of reference trials passed both checks at 160 zone-day pairs. At 480 pairs, 86.18% passed. Under greater variability, just 68.52% passed even at 640 pairs.",
+      "scope": "V1.1 is a planning simulation, not new marketplace evidence. V1.0 found a 2.23 percentage point conversion gain in synthetic data, but could not rule out an increase above 0.35 late orders per 100 arrivals. The decision remains: hold expansion.",
       "tools": [
         "Python",
-        "SciPy",
-        "Randomization inference"
+        "Switchback trials",
+        "Monte Carlo simulation"
       ],
-      "metric": "+2.23 pp",
-      "metricLabel": "conversion gain in the synthetic switchback",
-      "imageAlt": "Estimated changes and confidence intervals for conversion and late orders, compared with the safety margin.",
+      "metric": "480 pairs",
+      "metricLabel": "first tested reference design to clear 80% under the illustrated assumptions",
+      "imageAlt": "Simulated chance of passing the conversion and late-order checks as the number of randomized zone-day pairs increases.",
       "evidence": {
-        "title": "Did the service-risk check pass?",
-        "unit": "Additional late orders per 100 eligible arrivals",
-        "note": "The upper 95% limit had to stay below the margin. It did not, despite higher conversion.",
+        "title": "How often would a simulated trial pass both checks?",
+        "unit": "Percent passing at +1.50 orders and +0.15 late orders per 100 arrivals",
+        "note": "Each estimate uses 5,000 simulated trials. With greater variability, even 640 zone-day pairs missed the 80% planning target.",
         "bars": [
           {
-            "label": "Safety margin",
-            "value": 0.35,
-            "display": "0.35"
+            "label": "160 pairs, reference",
+            "value": 33.64,
+            "display": "33.64%"
           },
           {
-            "label": "Observed change",
-            "value": 0.39,
-            "display": "0.39"
+            "label": "480 pairs, reference",
+            "value": 86.18,
+            "display": "86.18%"
           },
           {
-            "label": "Upper 95% limit",
-            "value": 0.62,
-            "display": "0.62"
+            "label": "640 pairs, stress",
+            "value": 68.52,
+            "display": "68.52%"
           }
         ]
       },
-      "image": "assets/marketplace-experimentation-intelligence.png",
+      "image": "https://sammiclever9.github.io/studios/marketplace-experimentation-intelligence/design-assurance.png",
       "repository": "https://github.com/sammiclever9/marketplace-experimentation-intelligence",
       "hub": "https://sammiclever9.github.io/studios/marketplace-experimentation-intelligence/index.html",
       "studio": "https://sammiclever9.github.io/studios/marketplace-experimentation-intelligence/studio.html",
-      "release": "https://github.com/sammiclever9/marketplace-experimentation-intelligence/archive/1d5c096ea2db76c172457e9ea8fed03ffe969423.zip",
-      "releaseLabel": "Source ZIP"
+      "release": "https://github.com/sammiclever9/marketplace-experimentation-intelligence/archive/b0ef5bca9c7aafbe3bd39f3274d64ac2d37923d5.zip",
+      "releaseLabel": "V1.1 code ZIP",
+      "planner": "https://sammiclever9.github.io/studios/marketplace-experimentation-intelligence/planner.html",
+      "previousRelease": "https://github.com/sammiclever9/marketplace-experimentation-intelligence/releases/tag/v1.0.0",
+      "currentRelease": "https://github.com/sammiclever9/marketplace-experimentation-intelligence/releases/tag/v1.1.0"
     },
     {
       "id": "survival-missingness-intelligence",
