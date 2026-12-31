@@ -113,14 +113,16 @@ function setupContact({ profile: person, projects }) {
   });
 }
 
-function appendStudio(container, project, className) {
-  const url = externalUrl(project.studio);
-  if (!url) return;
-  const studio = link(url, 'Launch Studio ↗', className);
-  studio.target = '_blank';
-  studio.rel = 'noopener noreferrer';
-  studio.setAttribute('aria-label', `Launch Studio: ${project.title} (opens in a new tab)`);
-  container.append(studio);
+function appendProjectPages(container, project, className) {
+  for (const [key, label] of [['hub', 'Intelligence Hub'], ['studio', 'Launch Studio']]) {
+    const url = externalUrl(project[key]);
+    if (!url) continue;
+    const page = link(url, `${label} ↗`, className);
+    page.target = '_blank';
+    page.rel = 'noopener noreferrer';
+    page.setAttribute('aria-label', `${label}: ${project.title} (opens in a new tab)`);
+    container.append(page);
+  }
 }
 
 function projectDetails(project) {
@@ -130,7 +132,7 @@ function projectDetails(project) {
   const actionRow = element('div', 'dialog-links');
   const repo = externalUrl(project.repository);
   const release = externalUrl(project.release);
-  appendStudio(actionRow, project, 'button secondary');
+  appendProjectPages(actionRow, project, 'button secondary');
   if (repo) actionRow.append(link(repo, 'View source ↗', 'button secondary'));
   if (release) actionRow.append(link(release, `${project.releaseLabel || 'Release'} ↗`, 'button secondary'));
   const ask = element('button', 'button primary', 'Ask about this project');
@@ -195,7 +197,7 @@ function projectCard(project, index) {
   details.setAttribute('aria-label', `Project details: ${project.title}`);
   details.addEventListener('click', () => projectDetails(project));
   actions.append(details);
-  appendStudio(actions, project);
+  appendProjectPages(actions, project);
   const repo = externalUrl(project.repository);
   const release = externalUrl(project.release);
   if (repo) actions.append(link(repo, 'GitHub ↗'));
