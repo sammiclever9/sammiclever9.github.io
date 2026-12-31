@@ -196,22 +196,22 @@
       "id": "survival-missingness-intelligence",
       "title": "Follow-up Lens: Survival & Missingness",
       "category": "Survival analysis",
-      "tab": "Missing measures",
-      "summary": "What happens to a survival study when a baseline measurement is missing? This analysis of a historical cohort of 228 adults with advanced lung cancer compares complete records with multiple imputation.",
-      "finding": "Excluding incomplete measurements left 180 participants in the adjusted model. Multiple imputation retained 227. The adjusted hazard ratio per 250 additional meal calories was 0.984 (95% CI 0.880–1.101) versus 0.989 (0.888–1.103), respectively.",
-      "scope": "The public NCCTG cohort is observational. Both intervals include 1; neither model establishes whether additional calories affect survival. One participant with a missing performance score was excluded from both regressions, but not the survival curve.",
+      "tab": "Missing meal records",
+      "summary": "Could missing meal records change the apparent link between calorie intake and survival? Explore 13 assumptions using the same historical cohort of 228 adults with advanced lung cancer.",
+      "finding": "Across 13 scenarios, the adjusted hazard ratio per 250 additional meal kcal ranged from 0.987 to 1.001. Every 95% interval included 1. Moving the point estimate across 1 did not establish a change in risk.",
+      "scope": "V1.1 reuses the V1.0 data and 40 imputations. Only the imputed calorie values for 47 people were shifted. Recorded calorie values stayed fixed. The baseline estimate was 0.989 (95% CI 0.888-1.103) with 227 participants versus 0.984 (0.880-1.101) with 180 complete cases. One missing performance score excluded one person from both models, not the survival curve. These observational results do not support dietary advice.",
       "tools": [
-        "Kaplan–Meier",
+        "Kaplan-Meier",
         "Cox regression",
         "Multiple imputation"
       ],
-      "metric": "180 → 227",
-      "metricLabel": "people represented in the adjusted models",
-      "imageAlt": "Kaplan–Meier survival curve and adjusted meal-calorie hazard ratios under different missing-data assumptions.",
+      "metric": "13 of 13",
+      "metricLabel": "scenarios with a 95% interval that includes a hazard ratio of 1",
+      "imageAlt": "Adjusted meal-calorie hazard ratio estimates and confidence intervals under 13 assumptions about missing calorie values.",
       "evidence": {
         "title": "Who was included in each analysis?",
         "unit": "Participants in the historical cohort",
-        "note": "Imputation recovered 47 records for the adjusted analysis. Day-365 survival in the full cohort was 40.9% (95% CI 33.9–47.8%).",
+        "note": "The adjusted model retained 47 more records with imputation. Day-365 survival in the full cohort was 40.9% (95% CI 33.9-47.8%). The sensitivity analysis uses the same cohort.",
         "bars": [
           {
             "label": "Complete records",
@@ -230,12 +230,16 @@
           }
         ]
       },
-      "image": "assets/survival-missingness-intelligence.png",
+      "image": "https://sammiclever9.github.io/studios/survival-missingness-intelligence/sensitivity.png",
       "repository": "https://github.com/sammiclever9/survival-missingness-intelligence",
       "hub": "https://sammiclever9.github.io/studios/survival-missingness-intelligence/index.html",
       "studio": "https://sammiclever9.github.io/studios/survival-missingness-intelligence/studio.html",
-      "release": "https://github.com/sammiclever9/survival-missingness-intelligence/archive/e9f6d9909494d80763ff3454d2ddd3d5f9b647fe.zip",
-      "releaseLabel": "Source ZIP"
+      "release": "https://github.com/sammiclever9/survival-missingness-intelligence/archive/f43c68d343a2c53ddb567c38e3de432034cd4710.zip",
+      "releaseLabel": "V1.1 code ZIP",
+      "sensitivity": "https://sammiclever9.github.io/studios/survival-missingness-intelligence/sensitivity.html",
+      "previousRelease": "https://github.com/sammiclever9/survival-missingness-intelligence/releases/tag/v1.0.0",
+      "currentRelease": "https://github.com/sammiclever9/survival-missingness-intelligence/releases/tag/v1.1.0",
+      "compareRelease": "https://github.com/sammiclever9/survival-missingness-intelligence/compare/v1.0.0...v1.1.0"
     },
     {
       "id": "production-data-engineering-intelligence",

@@ -114,7 +114,7 @@ function setupContact({ profile: person, projects }) {
 }
 
 function appendProjectPages(container, project, className) {
-  for (const [key, label] of [['hub', 'Intelligence Hub'], ['studio', 'Launch Studio'], ['planner', 'Trial Planner'], ['monitor', 'Capacity Monitor']]) {
+  for (const [key, label] of [['hub', 'Intelligence Hub'], ['studio', 'Launch Studio'], ['planner', 'Trial Planner'], ['monitor', 'Capacity Monitor'], ['sensitivity', 'Sensitivity Explorer']]) {
     const url = externalUrl(project[key]);
     if (!url) continue;
     const page = link(url, `${label} ↗`, className);
